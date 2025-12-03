@@ -1,0 +1,61 @@
+CREATE DATABASE BookStore;
+CREATE TABLE Book (
+    ID INT PRIMARY KEY IDENTITY,
+    Title VARCHAR(100) NOT NULL,
+    Author VARCHAR(50) NOT NULL,
+    Price INT NOT NULL CHECK (Price >= 0 AND Price <= 200) DEFAULT 0,
+    PageCount INT NOT NULL CHECK (PageCount >= 0) DEFAULT 0,
+    Genre VARCHAR(20) NOT NULL DEFAULT 'Dram',
+    ReleaseYear INT NOT NULL
+);
+ALTER TABLE Book
+ADD Language VARCHAR(20);
+ALTER TABLE Book
+DROP COLUMN Language;
+INSERT INTO Book (Title, Author, Price, PageCount, Genre, ReleaseYear)
+VALUES
+('Book One', 'Author A', 10, 150, 'Fantasy', 2005),
+('Book Two', 'Author B', 25, 320, 'Horror', 2012),
+('Book Three', 'Author C', 5, 90, 'Dram', 1999),
+('Book Four', 'Author D', 30, 410, 'Fantasy', 2018),
+('Book Five', 'Author E', 15, 200, 'Romance', 2010),
+('Book Six', 'Author F', 18, 110, 'Adventure', 2020);
+UPDATE Book
+SET Price = 22
+WHERE Title = 'Book One';
+DELETE FROM Book
+WHERE Title = 'Book Three';
+SELECT * FROM Book;
+SELECT Title, Author FROM Book;
+SELECT * FROM Book
+WHERE Price > 20;
+SELECT * FROM Book
+WHERE Genre = 'Fantasy';
+SELECT * FROM Book
+WHERE ReleaseYear < 2010;
+SELECT * FROM Book
+WHERE Price BETWEEN 10 AND 30;
+SELECT * FROM Book
+WHERE Price BETWEEN 10 AND 30;
+SELECT * FROM Book
+WHERE PageCount < 100 AND Price > 15;
+SELECT * FROM Book
+WHERE Author LIKE 'A%';
+SELECT * FROM Book
+WHERE Title LIKE '%love%';
+SELECT * FROM Book
+WHERE Genre IN ('Fantasy', 'Horror');
+SELECT * FROM Book
+WHERE ReleaseYear > 2000 AND PageCount > 300;
+SELECT * FROM Book
+WHERE Price IN (10, 20, 30);
+SELECT * FROM Book
+ORDER BY Price ASC;
+SELECT * FROM Book
+ORDER BY PageCount DESC;
+SELECT * FROM Book
+ORDER BY PageCount DESC;
+SELECT MAX(Price) FROM Book;
+SELECT MIN(PageCount) FROM Book;
+SELECT COUNT(*) FROM Book;
+SELECT AVG(Price) FROM Book;
